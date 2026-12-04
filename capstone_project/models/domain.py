@@ -58,3 +58,65 @@ class Lecturer(User):
 
     def to_dict(self) -> dict:
         return {"nidn": self.nidn, "name": self.name, "department": self.department}
+
+class SyllabusModule:
+    """Bagian dari Course (Composition)."""
+
+    def __init__(self, week: int, topic: str):
+        self.week = week
+        self.topic = topic
+
+    def to_dict(self) -> dict:
+        return {"week": self.week, "topic": self.topic}
+
+
+class Course:
+    """Kelas Mata Kuliah dengan relasi Composition ke SyllabusModule."""
+
+    def __init__(self, course_code: str, title: str, credits: int, lecturer: Lecturer):
+        self.course_code = course_code
+        self.title = title
+        self.credits = credits
+        self.lecturer = lecturer
+        self.syllabus: list[SyllabusModule] = []
+
+    def add_syllabus(self, week: int, topic: str):
+        # Composition: objek SyllabusModule dibuat langsung di dalam Course
+        module = SyllabusModule(week, topic)
+        self.syllabus.append(module)
+
+    def to_dict(self) -> dict:
+        return {
+            "course_code": self.course_code,
+            "title": self.title,
+            "credits": self.credits,
+            "lecturer_nidn": self.lecturer.nidn,
+            "syllabus": [m.to_dict() for m in self.syllabus]
+        }
+
+
+class CourseEnrollment:
+    """Relasi Aggregation antara Student dan Course."""
+
+    def __init__(self, student: Student, course: Course, score: float = 0.0):
+        self.student = student
+        self.course = course
+        self.__score = 0.0
+        self.score = score
+
+    @property
+    def score(self) -> float:
+        return self.__score
+
+    @score.setter
+    def score(self, value: float):
+        if not (0.0 <= value <= 4.0):
+            raise InvalidGradeError(f"Nilai mata kuliah {value} tidak valid! Harus 0.00 - 4.00.")
+        self.__score = round(float(value), 2)
+
+    def to_dict(self) -> dict:
+        return {
+            "student_nim": self.student.nim,
+            "course_code": self.course.course_code,
+            "score": self.score
+        }
