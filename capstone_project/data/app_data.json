@@ -1,0 +1,51 @@
+{
+    "students": [
+        {
+            "nim": "20240001",
+            "name": "Velintya",
+            "gpa": 3.85
+        },
+        {
+            "nim": "20240002",
+            "name": "Jovi",
+            "gpa": 3.7
+        }
+    ],
+    "lecturers": [
+        {
+            "nidn": "19850101",
+            "name": "Dr. Budi Santoso",
+            "department": "Teknik Informatika"
+        }
+    ],
+    "courses": [
+        {
+            "course_code": "IF201",
+            "title": "Pemrograman Berorientasi Objek",
+            "credits": 3,
+            "lecturer_nidn": "19850101",
+            "syllabus": [
+                {
+                    "week": 1,
+                    "topic": "Konsep Kelas & Objek"
+                },
+                {
+                    "week": 2,
+                    "topic": "Inheritance & Polymorphism"
+                }
+            ]
+        }
+    ],
+    "enrollments": [
+        {
+            "student_nim": "20240001",
+            "course_code": "IF201",
+            "score": 3.9
+        },
+        {
+            "student_nim": "20240002",
+            "course_code": "IF201",
+            "score": 3.75
+        }
+    ]
+}
